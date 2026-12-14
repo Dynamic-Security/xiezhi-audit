@@ -1,5 +1,5 @@
 // Completely labelled projects may record true positives found on their fixed / negative samples (an
-// unplanned real issue of the sample code, e.g. kt-loan self-approval): those findings are not false positives.
+// unplanned real issue of the sample code, e.g. a self-approval check): those findings are not false positives.
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { stringify } from 'yaml';

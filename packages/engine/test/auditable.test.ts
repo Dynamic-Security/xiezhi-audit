@@ -66,7 +66,7 @@ describe('auditable repositories', () => {
 
 describe('manual auditable setting', () => {
   it('a user-set auditable JS repository indexes its sources; analyses do not override the setting', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'ca-m11-08-'));
+    const dir = mkdtempSync(join(tmpdir(), 'ca-auditable-'));
     const src = join(dir, 'svc');
     mkdirSync(join(src, 'src'), { recursive: true });
     writeFileSync(join(src, 'package.json'), JSON.stringify({ dependencies: { pg: '8' } }));

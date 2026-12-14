@@ -43,7 +43,7 @@
       "challenge": 307200
     }
   },
-  "full lead + gap + M18 stages · plain": {
+  "full lead + gap + extra stages · plain": {
     "tokens": {
       "p50": 9556155,
       "p90": 17747145
@@ -70,7 +70,7 @@
       "challenge": 384000
     }
   },
-  "full lead + gap + M18 stages · calibrated": {
+  "full lead + gap + extra stages · calibrated": {
     "tokens": {
       "p50": 9494331,
       "p90": 17632329
