@@ -97,19 +97,19 @@ xiezhi open
 也可以用命令行配置（等价于上面的界面操作）：
 
 ```bash
-xiezhi config add-provider magpie --api openai-completions --base-url http://127.0.0.1:3425/v1 --models anthropic/claude-haiku-5-5,antigravity/gemini-3.8-flash
+xiezhi config add-provider gateway --api openai-completions --base-url http://127.0.0.1:3425/v1 --models anthropic/claude-haiku-5-5,antigravity/gemini-3.8-flash
 ```
 
 ```bash
-xiezhi config set-secret magpie
+xiezhi config set-secret gateway
 ```
 
 ```bash
-xiezhi config set defaultModel magpie/anthropic/claude-haiku-5-5
+xiezhi config set defaultModel gateway/anthropic/claude-haiku-5-5
 ```
 
 ```bash
-xiezhi config set fallbackModel magpie/antigravity/gemini-3.8-flash
+xiezhi config set fallbackModel gateway/antigravity/gemini-3.8-flash
 ```
 
 ## 私有 Git 仓库凭证（可选）

@@ -4,7 +4,7 @@
 
 本手册介绍 Web 工作台和命令行的全部功能模块。每个模块都配有真实运行截图。
 
-> 截图环境：本地模型网关 magpie（`http://127.0.0.1:3425/v1`，OpenAI Chat Completions 协议），默认模型 `anthropic/claude-haiku-5-5`，备用模型 `antigravity/gemini-3.8-flash`。示例项目是开源的现货交易所演示仓库 CEX-Demo（TypeScript monorepo：10 个后端服务、交易端与运营后台，约 800 个文件），用的是它的安全训练靶场分支 `hunter/vuls`，仓库放在演示目录 `/Users/Shared/xiezhi-demo/CEX-Demo`。截图中的数据都来自真实运行。
+> 截图环境：本地模型网关（`http://127.0.0.1:3425/v1`，OpenAI Chat Completions 协议），默认模型 `anthropic/claude-haiku-5-5`，备用模型 `antigravity/gemini-3.8-flash`。示例项目是开源的现货交易所演示仓库 CEX-Demo（TypeScript monorepo：10 个后端服务、交易端与运营后台，约 800 个文件），用的是它的安全训练靶场分支 `hunter/vuls`，仓库放在演示目录 `/Users/Shared/xiezhi-demo/CEX-Demo`。截图中的数据都来自真实运行。
 
 ## 目录
 
