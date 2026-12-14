@@ -8,7 +8,7 @@ import { describe, expect, it } from 'vitest';
 import { buildIndex, createSnapshot, Executor, loadRules, SnapshotView } from '@xiezhi/context';
 
 async function indexOf(files: Record<string, string>) {
-  const root = mkdtempSync(join(tmpdir(), 'ca-m17-06-'));
+  const root = mkdtempSync(join(tmpdir(), 'ca-session-rules-'));
   const src = join(root, 'repo');
   for (const [p, c] of Object.entries(files)) { mkdirSync(dirname(join(src, p)), { recursive: true }); writeFileSync(join(src, p), c); }
   const ex = new Executor({ scratchDir: join(root, 'exec') });

@@ -551,7 +551,7 @@ export async function extractConnections(view: SnapshotView, index: StructIndex 
     // Tests and end-to-end scripts call the service they test; they are no service of their own (one project: 11 of 15
     // client calls came from them and drew an “unknown external service”).
     if (g && (isTestPath(f.path) || E2E_SCRIPT.test(f.path))) continue;
-    // Review round 5 CTX-2: the limit counts files that would be read, and the files past it are reported.
+    // The limit counts files that would be read, and the files past it are reported.
     if (++n > maxFiles) {
       if (cut) cut.skipped++; else cut = { limit: maxFiles, skipped: 1, firstSkipped: f.path };
       continue;

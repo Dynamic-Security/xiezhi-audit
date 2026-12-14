@@ -22,7 +22,7 @@ function variants(): Record<string, [AuditStrategy, number, number, Parameters<t
   const hyp: AuditStrategy = { ...full, stages: { ...full.stages, threatHypotheses: true, tieredReview: false } };
   return {
     'full default': [full, 120, 30, {}],
-    'full lead + gap + M18 stages': [full, 120, 30, { domainHunt: true, gapFill: true, checklist: true, recheck: true, external: 12 }],
+    'full lead + gap + extra stages': [full, 120, 30, { domainHunt: true, gapFill: true, checklist: true, recheck: true, external: 12 }],
     'full crossed lead': [cross, 300, 75, { domainHunt: true, gapFill: true, checklist: true, recheck: true }],
     'full lean': [lean, 40, 10, {}],
     'full hypotheses, untiered review': [hyp, 80, 20, { domainHunt: false }],

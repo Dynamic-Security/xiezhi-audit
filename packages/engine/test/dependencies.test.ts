@@ -11,7 +11,7 @@ import { dependencyCheck, parseAdvisories, type DependencyRecord } from '@xiezhi
 import { dependencyLines } from '../src/dependencies.js';
 
 async function viewOf(files: Record<string, string>) {
-  const root = mkdtempSync(join(tmpdir(), 'ca-m17-08-'));
+  const root = mkdtempSync(join(tmpdir(), 'ca-dependencies-'));
   const src = join(root, 'repo');
   for (const [p, c] of Object.entries(files)) { mkdirSync(dirname(join(src, p)), { recursive: true }); writeFileSync(join(src, p), c); }
   const s = await createSnapshot({ source: { kind: 'local', path: src }, snapshotsDir: join(root, 'snapshots'), tmpDir: join(root, 'tmp'), executor: new Executor({ scratchDir: join(root, 'exec') }) });

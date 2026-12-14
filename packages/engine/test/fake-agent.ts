@@ -47,7 +47,7 @@ export interface FakeAgentOptions {
   challengeConnector?: { delta: number };
   /** The java-mini reverification queries `connectorQuery` and cites only that result. */
   reverifyConnector?: boolean;
-  /** M7 conversations: what the scripted assistant does for the next reply. */
+  /** Conversations: what the scripted assistant does for the next reply. */
   chat?: 'investigate' | 'plan' | 'text' | 'bad_card' | 'slow' | 'reverify_fixed' | 'hunt_all' | 'merge' | 'connector' | 'project' | 'threat_model' | 'vuln_drafts' | 'analysis';
   /** The challenge maintains the finding but attaches a pendingCondition anyway (seen with a real model). */
   challengeMaintainWithCondition?: boolean;

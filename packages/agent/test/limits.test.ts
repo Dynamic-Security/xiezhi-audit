@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { contextTooLarge, modelLimitsOf, modelListingOf, outputRoom, withProbedLimits } from '@xiezhi/agent';
 
 describe('model limits and output room', () => {
-  it('limits of OpenAI-compatible gateway entries (magpie / OpenRouter / vLLM)', () => {
+  it('limits of OpenAI-compatible gateway entries (OpenRouter / vLLM / other gateways)', () => {
     expect(modelLimitsOf({ id: 'claude-haiku-5-5', object: 'model', context_length: 200000, max_output_tokens: 64000 })).toEqual({ contextWindow: 200000, maxTokens: 64000 });
     expect(modelLimitsOf({ id: 'x', context_window: '1000000', max_completion_tokens: '65536' })).toEqual({ contextWindow: 1000000, maxTokens: 65536 });
     expect(modelLimitsOf({ id: 'or/x', context_length: 131072, top_provider: { context_length: 131072, max_completion_tokens: 16384 } })).toEqual({ contextWindow: 131072, maxTokens: 16384 });

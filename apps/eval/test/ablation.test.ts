@@ -9,13 +9,13 @@ const ctx = { benchVersion: '0.9.0', defaultModel: null, cheapModel: null, pi: '
 
 describe('ablation experiment', () => {
   it('full: turns the deep exploration and the adversarial review off, one field each (exploration runs on demand)', () => {
-    const exp = ablationExperiment({ benchVersion: '0.9.0', scene: 'full', partition: 'dev', filter: { sample: ['photoview-vuln'], scene: ['full'] } });
+    const exp = ablationExperiment({ benchVersion: '0.9.0', scene: 'full', partition: 'dev', filter: { sample: ['sample-a'], scene: ['full'] } });
     expect(exp.variants).toEqual([
       { name: 'no-explore', patch: { 'stages.deepExplore': false } },
       { name: 'no-review', patch: { 'stages.adversarialReview': false } },
     ]);
     expect(exp.repeats).toBe(3);
-    expect(exp.bench.filter).toEqual({ sample: ['photoview-vuln'] });
+    expect(exp.bench.filter).toEqual({ sample: ['sample-a'] });
     validated(Experiment, exp, 'experiment');
     const plan = planExperiment(exp, ctx);
     expect(plan.arms.map((a) => [a.name, a.variable])).toEqual([['baseline', null], ['no-explore', 'stages.deepExplore'], ['no-review', 'stages.adversarialReview']]);

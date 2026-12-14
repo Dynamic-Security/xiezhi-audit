@@ -94,8 +94,8 @@ const CLOSED_SET_COLUMNS: [table: string, column: string, values: readonly strin
 const tmpDb = () => join(mkdtempSync(join(tmpdir(), 'xz-migr-')), 'db.sqlite');
 const M1 = MIGRATIONS.find((m) => m.version === 1)!;
 // Migration 1 as built by two older versions, and by the one before them.
-const M1_PRE_M12_13 = M1.sql.replaceAll(",'CONTENT_FILTERED'", '');
-const M1_PRE_M10_11 = M1_PRE_M12_13.replace(",'threat-model'", '');
+const M1_PRE_CONTENT_FILTERED = M1.sql.replaceAll(",'CONTENT_FILTERED'", '');
+const M1_PRE_THREAT_MODEL = M1_PRE_CONTENT_FILTERED.replace(",'threat-model'", '');
 
 /** A database as an older build left it: migrations up to `upTo` with migration 1's `v1Sql`, stamped `stamp`. */
 function legacyDb(path: string, v1Sql: string, stamp: string, upTo: number): Db {
@@ -150,7 +150,7 @@ describe('migrations', () => {
   });
 
   it('the historical migration 1 texts are the accepted checksums', () => {
-    expect(M1.accepts).toEqual([sha256Hex(M1_PRE_M10_11), sha256Hex(M1_PRE_M12_13)]);
+    expect(M1.accepts).toEqual([sha256Hex(M1_PRE_THREAT_MODEL), sha256Hex(M1_PRE_CONTENT_FILTERED)]);
   });
 
   it('the final CHECK lists match the contracts closed sets', () => {
@@ -174,7 +174,7 @@ describe('migrations', () => {
   });
 
   it('(a) a database from an older version (old checksum, old CHECK) opens and accepts CONTENT_FILTERED', () => {
-    const db = legacyDb(tmpDb(), M1_PRE_M12_13, sha256Hex(M1_PRE_M12_13), 25);
+    const db = legacyDb(tmpDb(), M1_PRE_CONTENT_FILTERED, sha256Hex(M1_PRE_CONTENT_FILTERED), 25);
     seed(db, '1');
     db.run(`INSERT INTO repository (id, project_id, name, source_kind, source_uri, created_at, updated_at)
       VALUES ('r1', 'p1', 'r', 'local', '/x', ?, ?)`, NOW, NOW);
@@ -184,7 +184,7 @@ describe('migrations', () => {
     expect(() => seed(db, '2', 'hunt', 'CONTENT_FILTERED')).toThrow(/CHECK constraint failed/);
 
     expect(db.migrate()).toEqual([26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42]);
-    expect(db.get("SELECT checksum FROM schema_migrations WHERE version = 1")).toEqual({ checksum: sha256Hex(M1_PRE_M12_13) });
+    expect(db.get("SELECT checksum FROM schema_migrations WHERE version = 1")).toEqual({ checksum: sha256Hex(M1_PRE_CONTENT_FILTERED) });
     expect(db.get("SELECT error_class, strategy_frozen FROM audit WHERE id = 'a1'")).toEqual({ error_class: 'PROVIDER_TRANSIENT', strategy_frozen: '{"x":1}' });
     expect(db.get("SELECT count(*) AS n FROM step_attempt WHERE step_id = 's1'")).toEqual({ n: 1 });
     expect(db.get("SELECT count(*) AS n FROM event WHERE audit_id = 'a1'")).toEqual({ n: 1 });
@@ -195,7 +195,7 @@ describe('migrations', () => {
   });
 
   it('(a) a database from an older version with only migrations 1–2 applied opens and accepts threat-model steps', () => {
-    const db = legacyDb(tmpDb(), M1_PRE_M10_11, sha256Hex(M1_PRE_M10_11), 2);
+    const db = legacyDb(tmpDb(), M1_PRE_THREAT_MODEL, sha256Hex(M1_PRE_THREAT_MODEL), 2);
     seed(db, '1');
     expect(() => seed(db, '2', 'threat-model', null)).toThrow(/CHECK constraint failed/);
     expect(db.migrate()).toEqual(MIGRATIONS.filter((m) => m.version > 2).map((m) => m.version));
@@ -204,7 +204,7 @@ describe('migrations', () => {
   });
 
   it('(b) a database re-stamped with the current checksum but still on the old CHECK gets the new lists', () => {
-    const db = legacyDb(tmpDb(), M1_PRE_M12_13, migrationChecksum(M1), 25);
+    const db = legacyDb(tmpDb(), M1_PRE_CONTENT_FILTERED, migrationChecksum(M1), 25);
     seed(db, '1');
     expect(() => seed(db, '2', 'hunt', 'CONTENT_FILTERED')).toThrow(/CHECK constraint failed/);
     expect(db.migrate()).toEqual([26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42]);
