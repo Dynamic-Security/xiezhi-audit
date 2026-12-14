@@ -54,7 +54,7 @@ const first = (...vs: unknown[]): number | undefined => vs.map(num).find((v) => 
 
 /**
  * Limits of one entry of a `/models` listing, where the service reports them. OpenAI-compatible gateways name them
- * differently: `context_length` (OpenRouter, magpie), `context_window`, `max_model_len` (vLLM), `max_context_length`,
+ * differently: `context_length` (OpenRouter and other gateways), `context_window`, `max_model_len` (vLLM), `max_context_length`,
  * `max_output_tokens` / `max_completion_tokens`, OpenRouter's `top_provider`; Anthropic lists `max_input_tokens` and
  * `max_tokens`. Values below the config minimums (1024 / 256) are dropped; the output cap never exceeds the window.
  */

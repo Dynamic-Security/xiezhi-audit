@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { contextTooLarge, modelLimitsOf, modelListingOf, outputRoom, withProbedLimits } from '../dist/index.js';
 
-test('limits of OpenAI-compatible gateway entries (magpie / OpenRouter / vLLM)', () => {
+test('limits of OpenAI-compatible gateway entries (OpenRouter / vLLM / other gateways)', () => {
   assert.deepEqual(modelLimitsOf({ id: 'claude-haiku-5-5', object: 'model', context_length: 200000, max_output_tokens: 64000 }), { contextWindow: 200000, maxTokens: 64000 });
   assert.deepEqual(modelLimitsOf({ id: 'x', context_window: '1000000', max_completion_tokens: '65536' }), { contextWindow: 1000000, maxTokens: 65536 });
   assert.deepEqual(modelLimitsOf({ id: 'or/x', context_length: 131072, top_provider: { context_length: 131072, max_completion_tokens: 16384 } }), { contextWindow: 131072, maxTokens: 16384 });
